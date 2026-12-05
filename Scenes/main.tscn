@@ -65,6 +65,12 @@ _data = {
 &"sway": SubResource("Animation_jjvhh")
 }
 
+[sub_resource type="Theme" id="Theme_8gbba"]
+Label/colors/font_color = Color(0.5494406, 0.060846165, 0.2846559, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 3
+Label/font_sizes/font_size = 24
+
 [node name="Oval Office" type="Node2D" unique_id=604840586]
 script = ExtResource("1_8gbba")
 
@@ -83,3 +89,91 @@ texture = ExtResource("3_8gbba")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=286400790]
 libraries/ = SubResource("AnimationLibrary_kry3j")
+
+[node name="Text" type="Panel" parent="." unique_id=553521665]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = 450.0
+offset_right = 1152.0
+offset_bottom = 750.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Container" type="VBoxContainer" parent="Text" unique_id=2126981682]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Speaker" type="Label" parent="Text/Container" unique_id=1377940497]
+layout_mode = 2
+
+[node name="Text" type="Label" parent="Text/Container" unique_id=1942650445]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnCont" type="HBoxContainer" parent="Text/Container" unique_id=542731627]
+layout_mode = 2
+
+[node name="Stats" type="Control" parent="." unique_id=565877405]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1137.0
+offset_top = 15.0
+offset_right = 1137.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_8gbba")
+
+[node name="HBox" type="HBoxContainer" parent="Stats" unique_id=2016579375]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -147.0
+offset_bottom = 170.0
+grow_horizontal = 0
+theme_override_constants/separation = 20
+
+[node name="Labels" type="VBoxContainer" parent="Stats/HBox" unique_id=1875727672]
+layout_mode = 2
+
+[node name="Economy" type="Label" parent="Stats/HBox/Labels" unique_id=1156611592]
+layout_mode = 2
+text = "Economy: "
+
+[node name="Population" type="Label" parent="Stats/HBox/Labels" unique_id=1190480928]
+layout_mode = 2
+text = "Population:"
+
+[node name="Likedness" type="Label" parent="Stats/HBox/Labels" unique_id=1836094860]
+layout_mode = 2
+text = "Likedness:"
+
+[node name="Values" type="VBoxContainer" parent="Stats/HBox" unique_id=1738563570]
+layout_mode = 2
+
+[node name="Economy" type="Label" parent="Stats/HBox/Values" unique_id=1913206562]
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Population" type="Label" parent="Stats/HBox/Values" unique_id=1167331951]
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Likedness" type="Label" parent="Stats/HBox/Values" unique_id=739409286]
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
