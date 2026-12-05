@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c27pwtiaw0fv3"]
+
+[ext_resource type="Script" uid="uid://co0nhs7mt8f7d" path="res://UI/credits.gd" id="1_nw1lt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_h2o8h"]
+font_size = 32
+outline_size = 3
+outline_color = Color(0.76872903, 0.768729, 0.768729, 1)
+
+[node name="Credits" type="Control" unique_id=270963261]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nw1lt")
+
+[node name="Label" type="Label" parent="." unique_id=783243815]
+custom_minimum_size = Vector2(1152, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "CREDITS:
+
+Main Art:
+Eloise
+
+Sub Art:
+Freddie
+
+Main Code:
+Alex
+
+Sub Code:
+Freddie
+
+Inspiration:
+Freddie
+"
+label_settings = SubResource("LabelSettings_h2o8h")
+horizontal_alignment = 1
+autowrap_mode = 3
