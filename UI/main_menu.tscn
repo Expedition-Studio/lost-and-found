@@ -797,4 +797,5 @@ text = "START"
 layout_mode = 2
 text = "CREDITS"
 
+[connection signal="pressed" from="Panel/VBox/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Panel/VBox/Credits" to="." method="_on_credits_pressed"]

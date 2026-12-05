@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://co0nhs7mt8f7d" path="res://UI/credits.gd" id="1_nw1lt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nw1lt"]
-bg_color = Color(0.3947063, 0.067372814, 0.26543623, 0.11764706)
+bg_color = Color(0.39607844, 0.06666667, 0.26666668, 0.23137255)
 border_width_left = 5
 border_width_top = 50
 border_width_right = 5
