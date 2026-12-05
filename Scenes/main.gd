@@ -74,3 +74,11 @@ var playtime = 0.0
 func _process(delta: float) -> void:
 	playtime += (delta * time_rate)
 	$Timer.text = "%.0f/365 days" % (playtime / 5.0)
+
+func _on_pres_pressed() -> void:
+	for i in range(5):
+		$President/Sprite2D.scale += Vector2(0.1, 0.1)
+		await get_tree().process_frame
+	for i in range(10):
+		$President/Sprite2D.scale -= Vector2(0.05, 0.05)
+		await get_tree().process_frame
