@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dl42ec2rtut0o"]
 
+[ext_resource type="Script" uid="uid://bseej22jncr0v" path="res://Scenes/char.gd" id="1_4d1w0"]
 [ext_resource type="Texture2D" uid="uid://ddgd4l0opitif" path="res://icon.svg" id="1_ay717"]
 [ext_resource type="Texture2D" uid="uid://cqhmw71tul2hl" path="res://assets/logo.png" id="1_rjfhe"]
 
@@ -44,6 +45,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_4d1w0")
 
 [node name="Flag Design" type="Node2D" parent="." unique_id=32235814]
 
@@ -802,7 +804,8 @@ Brief Description about character"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Panel/HBox/Candidate1" unique_id=689519268]
+[node name="1" type="Button" parent="Panel/HBox/Candidate1" unique_id=689519268]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
 [node name="Candidate2" type="VBoxContainer" parent="Panel/HBox" unique_id=921473013]
@@ -822,7 +825,8 @@ Brief Description about character"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Panel/HBox/Candidate2" unique_id=49822228]
+[node name="2" type="Button" parent="Panel/HBox/Candidate2" unique_id=49822228]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
 [node name="Candidate3" type="VBoxContainer" parent="Panel/HBox" unique_id=36318829]
@@ -842,5 +846,10 @@ Brief Description about character"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Panel/HBox/Candidate3" unique_id=1563794658]
+[node name="3" type="Button" parent="Panel/HBox/Candidate3" unique_id=1563794658]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+
+[connection signal="pressed" from="Panel/HBox/Candidate1/1" to="." method="_candidate" binds= [1]]
+[connection signal="pressed" from="Panel/HBox/Candidate2/2" to="." method="_candidate" binds= [2]]
+[connection signal="pressed" from="Panel/HBox/Candidate3/3" to="." method="_candidate" binds= [3]]
