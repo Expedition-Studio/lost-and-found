@@ -21,3 +21,8 @@ func _ready() -> void:
 		$President/Sprite2D.texture = TRUMP_BLINK
 		await get_tree().create_timer(randf_range(0.1, 0.3)).timeout
 		$President/Sprite2D.texture = TRUMP
+
+
+func _process(delta: float) -> void:
+	if not $AnimationPlayer.is_playing():
+		get_tree().change_scene_to_file("res://Scenes/main.tscn")
