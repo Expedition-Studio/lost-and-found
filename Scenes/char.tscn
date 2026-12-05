@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dl42ec2rtut0o"]
 
 [ext_resource type="Script" uid="uid://bseej22jncr0v" path="res://Scenes/char.gd" id="1_4d1w0"]
-[ext_resource type="Texture2D" uid="uid://ddgd4l0opitif" path="res://icon.svg" id="1_ay717"]
 [ext_resource type="Texture2D" uid="uid://cqhmw71tul2hl" path="res://assets/logo.png" id="1_rjfhe"]
 [ext_resource type="Theme" uid="uid://trroxmhiq5e" path="res://Main.tres" id="1_ym4m7"]
+[ext_resource type="Texture2D" uid="uid://bkfi3153exntp" path="res://assets/jack.png" id="4_uydtg"]
+[ext_resource type="Texture2D" uid="uid://bhto5i70h68iv" path="res://assets/henry.png" id="5_ljijv"]
+[ext_resource type="Texture2D" uid="uid://b1bkxsqvl26fm" path="res://assets/philip.png" id="6_5mj7n"]
 
 [sub_resource type="Gradient" id="Gradient_p8ccj"]
 offsets = PackedFloat32Array(0.49, 0.5)
@@ -796,12 +798,13 @@ alignment = 1
 
 [node name="Sprite1" type="Sprite2D" parent="Panel/HBox/Candidate1" unique_id=119491803]
 position = Vector2(128, -77.5)
-texture = ExtResource("1_ay717")
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_uydtg")
 
 [node name="Label" type="Label" parent="Panel/HBox/Candidate1" unique_id=463022630]
 layout_mode = 2
-text = "Sprite 1
-(pronoun/pronoun)
+text = "Jack
+he/him
 
 Brief Description about character"
 horizontal_alignment = 1
@@ -817,12 +820,13 @@ alignment = 1
 
 [node name="Sprite1" type="Sprite2D" parent="Panel/HBox/Candidate2" unique_id=375644991]
 position = Vector2(128, -77.5)
-texture = ExtResource("1_ay717")
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("5_ljijv")
 
 [node name="Label" type="Label" parent="Panel/HBox/Candidate2" unique_id=190792746]
 layout_mode = 2
-text = "Sprite 2
-(pronoun/pronoun)
+text = "Henry
+he/him
 
 Brief Description about character"
 horizontal_alignment = 1
@@ -838,12 +842,13 @@ alignment = 1
 
 [node name="Sprite1" type="Sprite2D" parent="Panel/HBox/Candidate3" unique_id=1943919430]
 position = Vector2(128, -77.5)
-texture = ExtResource("1_ay717")
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("6_5mj7n")
 
 [node name="Label" type="Label" parent="Panel/HBox/Candidate3" unique_id=11555958]
 layout_mode = 2
-text = "Sprite 3
-(pronoun/pronoun)
+text = "Philip
+he/him
 
 Brief Description about character"
 horizontal_alignment = 1
@@ -852,7 +857,3 @@ vertical_alignment = 1
 [node name="3" type="Button" parent="Panel/HBox/Candidate3" unique_id=1563794658]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-
-[connection signal="pressed" from="Panel/HBox/Candidate1/1" to="." method="_candidate" binds= [1]]
-[connection signal="pressed" from="Panel/HBox/Candidate2/2" to="." method="_candidate" binds= [2]]
-[connection signal="pressed" from="Panel/HBox/Candidate3/3" to="." method="_candidate" binds= [3]]
