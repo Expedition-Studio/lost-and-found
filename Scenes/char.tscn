@@ -1,0 +1,834 @@
+[gd_scene format=3 uid="uid://dl42ec2rtut0o"]
+
+[ext_resource type="Texture2D" uid="uid://ddgd4l0opitif" path="res://icon.svg" id="1_ay717"]
+
+[sub_resource type="Gradient" id="Gradient_p8ccj"]
+offsets = PackedFloat32Array(0.49, 0.5)
+colors = PackedColorArray(0.7019608, 0.09803922, 0.25882354, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vpr6t"]
+gradient = SubResource("Gradient_p8ccj")
+width = 1152
+height = 648
+fill_to = Vector2(0, 0.14)
+repeat = 1
+
+[sub_resource type="Gradient" id="Gradient_tk8dj"]
+offsets = PackedFloat32Array(0.49)
+colors = PackedColorArray(0.039215688, 0.19215687, 0.38039216, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ay717"]
+gradient = SubResource("Gradient_tk8dj")
+width = 288
+height = 162
+fill = 1
+fill_to = Vector2(0, 0.14)
+repeat = 1
+
+[sub_resource type="Gradient" id="Gradient_d8nwk"]
+offsets = PackedFloat32Array(0.5, 0.501)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rjfhe"]
+gradient = SubResource("Gradient_d8nwk")
+width = 32
+height = 32
+fill = 3
+fill_from = Vector2(0.4551282, 0.5405983)
+
+[node name="Char_Picker" type="Control" unique_id=1648273200]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=648772776]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Flag" type="Sprite2D" parent="Panel" unique_id=837603002]
+modulate = Color(1, 1, 1, 0.627451)
+z_index = -10
+texture = SubResource("GradientTexture2D_vpr6t")
+centered = false
+
+[node name="StarContainer" type="Sprite2D" parent="Panel/Flag" unique_id=2128469574]
+modulate = Color(1, 1, 1, 0.627451)
+z_index = -10
+texture = SubResource("GradientTexture2D_ay717")
+centered = false
+
+[node name="Star" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=277244101]
+position = Vector2(14.000003, 18.000002)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star" unique_id=267858705]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star" unique_id=1731251271]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1361204278]
+position = Vector2(25.999998, 18.000002)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star2" unique_id=260036822]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star2" unique_id=828119827]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star3" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1688456610]
+position = Vector2(37, 18.000002)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star3" unique_id=48157641]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star3" unique_id=482288074]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star4" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1391390150]
+position = Vector2(53, 18.000002)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star4" unique_id=1973142189]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star4" unique_id=1907607843]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star5" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=268841249]
+position = Vector2(72, 18.000002)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star5" unique_id=324894252]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star5" unique_id=1387935777]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star6" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1809036100]
+position = Vector2(98, 18.000002)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star6" unique_id=98438282]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star6" unique_id=671717180]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star7" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1314954053]
+position = Vector2(141, 18)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star7" unique_id=467817539]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star7" unique_id=999769667]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star8" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=478526538]
+position = Vector2(175.00002, 18)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star8" unique_id=654891880]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star8" unique_id=874711505]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star9" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1409717952]
+position = Vector2(205.00002, 18)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star9" unique_id=2135884533]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star9" unique_id=165848236]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star10" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1608124709]
+position = Vector2(224.00002, 18)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star10" unique_id=1396760766]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star10" unique_id=177252431]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star11" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=419673581]
+position = Vector2(241, 21)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star11" unique_id=2146497028]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star11" unique_id=1246359316]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star12" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1838621556]
+position = Vector2(209, 41)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star12" unique_id=1083252118]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star12" unique_id=516838739]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star13" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1586739056]
+position = Vector2(179, 41)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star13" unique_id=2054071794]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star13" unique_id=594647159]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star14" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1658382143]
+position = Vector2(160, 41)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star14" unique_id=725414636]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star14" unique_id=910656404]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star15" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=982080603]
+position = Vector2(127, 41)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star15" unique_id=283322100]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star15" unique_id=1236369204]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star16" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=2060712121]
+position = Vector2(111, 41)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star16" unique_id=2030914262]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star16" unique_id=990573759]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star17" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1238843557]
+position = Vector2(89, 41)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star17" unique_id=1831116759]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star17" unique_id=1028218236]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star18" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1502792743]
+position = Vector2(89, 66)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star18" unique_id=1667972276]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star18" unique_id=212233858]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star19" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=49522885]
+position = Vector2(111, 66)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star19" unique_id=385925222]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star19" unique_id=576421463]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star20" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=634778704]
+position = Vector2(120, 66)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star20" unique_id=1554979703]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star20" unique_id=460821169]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star21" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=725413716]
+position = Vector2(144, 66)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star21" unique_id=1762951806]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star21" unique_id=646971216]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star22" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1649384314]
+position = Vector2(151, 66)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star22" unique_id=269056251]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star22" unique_id=1023336898]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star23" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=65013104]
+position = Vector2(196, 99)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star23" unique_id=2107717856]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star23" unique_id=504322144]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star24" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1170453019]
+position = Vector2(209, 99)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star24" unique_id=1924048390]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star24" unique_id=1512806476]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star25" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1720101967]
+position = Vector2(224, 81)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star25" unique_id=2123449932]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star25" unique_id=703790669]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star26" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=438854296]
+position = Vector2(254, 66)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star26" unique_id=734742439]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star26" unique_id=1210595846]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star27" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=2066258577]
+position = Vector2(279, 54)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star27" unique_id=461279037]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star27" unique_id=169805874]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star28" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1144184633]
+position = Vector2(273, 89)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star28" unique_id=1768520991]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star28" unique_id=1644554605]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star29" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=2121906425]
+position = Vector2(245, 111)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star29" unique_id=1981254105]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star29" unique_id=35016913]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star30" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=964960065]
+position = Vector2(224, 128)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star30" unique_id=246164282]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star30" unique_id=952225230]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star31" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1484888671]
+position = Vector2(187, 128)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star31" unique_id=1823819563]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star31" unique_id=1877643396]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star32" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=583170719]
+position = Vector2(151.00002, 107)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star32" unique_id=544684206]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star32" unique_id=1894419136]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star33" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=988220765]
+position = Vector2(89, 104.00001)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star33" unique_id=2047230830]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star33" unique_id=615103128]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star34" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=318349291]
+position = Vector2(53.000004, 115.00001)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star34" unique_id=1708894303]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star34" unique_id=867284965]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star35" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=194407915]
+position = Vector2(22.000002, 122)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star35" unique_id=1073146686]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star35" unique_id=865305482]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star36" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=2138004292]
+position = Vector2(22, 75)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star36" unique_id=511181091]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star36" unique_id=1504713072]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star37" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1566531479]
+position = Vector2(37, 50.000004)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star37" unique_id=1662828224]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star37" unique_id=17135723]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star38" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1177448977]
+position = Vector2(47, 75)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star38" unique_id=1938076731]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star38" unique_id=521871141]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star39" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1946401636]
+position = Vector2(83, 75)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star39" unique_id=612624072]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star39" unique_id=603543048]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star40" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=165166573]
+position = Vector2(127, 95)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star40" unique_id=335068875]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star40" unique_id=1857970809]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star41" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1941838453]
+position = Vector2(157, 83.99999)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star41" unique_id=1064322030]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star41" unique_id=330633534]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star42" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1026513822]
+position = Vector2(175.00002, 75)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star42" unique_id=1021665993]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star42" unique_id=639091459]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star43" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1978714973]
+position = Vector2(217.00002, 66)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star43" unique_id=653992663]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star43" unique_id=1279651176]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star44" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1431785128]
+position = Vector2(241, 54)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star44" unique_id=1215381685]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star44" unique_id=860990026]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star45" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=339584013]
+position = Vector2(263, 32.000008)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star45" unique_id=1067352303]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star45" unique_id=1159484415]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star46" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=58131736]
+position = Vector2(273, 21)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star46" unique_id=549681682]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star46" unique_id=1133591477]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star47" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1051226124]
+position = Vector2(259, 127.999985)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star47" unique_id=94247495]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star47" unique_id=1281535511]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star48" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1747771821]
+position = Vector2(151, 154)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star48" unique_id=1598991950]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star48" unique_id=1572342072]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star49" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=1366094839]
+position = Vector2(108, 154)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star49" unique_id=1300883376]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star49" unique_id=339401055]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star50" type="Node2D" parent="Panel/Flag/StarContainer" unique_id=916398934]
+position = Vector2(72.000015, 146)
+scale = Vector2(0.15456876, 0.26559466)
+
+[node name="Star" type="Sprite2D" parent="Panel/Flag/StarContainer/Star50" unique_id=1311339590]
+position = Vector2(0, -17)
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Star2" type="Sprite2D" parent="Panel/Flag/StarContainer/Star50" unique_id=875944070]
+position = Vector2(0, -4.999999)
+rotation = -2.3561945
+texture = SubResource("GradientTexture2D_rjfhe")
+
+[node name="Sprite1" type="Sprite2D" parent="Panel" unique_id=119491803]
+position = Vector2(288, 273)
+texture = ExtResource("1_ay717")
+
+[node name="Label" type="Label" parent="Panel/Sprite1" unique_id=463022630]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.5
+offset_top = -41.879974
+offset_right = 67.5
+offset_bottom = 59.120026
+grow_horizontal = 2
+grow_vertical = 0
+text = "Sprite 1
+(pronoun/pronoun)
+
+Brief Description about character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2" type="Sprite2D" parent="Panel" unique_id=420811561]
+position = Vector2(576, 273)
+texture = ExtResource("1_ay717")
+
+[node name="Label2" type="Label" parent="Panel/Sprite2" unique_id=620823972]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -192.965
+offset_top = -41.879997
+offset_right = 65.035
+offset_bottom = 59.119995
+grow_horizontal = 2
+grow_vertical = 0
+text = "Sprite 2
+(pronoun/pronoun)
+
+Brief Description about character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite3" type="Sprite2D" parent="Panel" unique_id=1010660345]
+position = Vector2(864, 273)
+texture = ExtResource("1_ay717")
+
+[node name="Label3" type="Label" parent="Panel/Sprite3" unique_id=1818125608]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -192.96494
+offset_top = -41.880005
+offset_right = 65.035065
+offset_bottom = 59.119995
+grow_horizontal = 2
+grow_vertical = 0
+text = "Sprite 3
+(pronoun/pronoun)
+
+Brief Description about character"
+horizontal_alignment = 1
+vertical_alignment = 1
