@@ -54,13 +54,13 @@ bbcode_enabled = true
 text = "CREDITS:
 
 Main Art:
-Eloise
+[color=#E87968]Eloise[/color]
 
 Sub Art:
 [color=#E6EEC9]Freddie[/color]
 
 Main Code:
-Alex
+[color=#EC3750]Alex[/color]
 
 Sub Code:
 [color=#E6EEC9]Freddie[/color]
@@ -68,7 +68,7 @@ Sub Code:
 Inspiration:
 [color=#E6EEC9]Freddie[/color]
 [color=#B31942]Don[color=#0A3161]ald Tr[color=#FFFFFF]ump[/color][/color][/color]
-Mr. J. Bashir (Maths Teacher)"
+[color=##1F2023]Mr.[/color] [color=#201389]J. Bashir[/color] (Maths Teacher)"
 scroll_active = false
 scroll_following_visible_characters = true
 horizontal_alignment = 1
