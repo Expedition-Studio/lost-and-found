@@ -71,6 +71,10 @@ Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/constants/outline_size = 3
 Label/font_sizes/font_size = 24
 
+[sub_resource type="LabelSettings" id="LabelSettings_8gbba"]
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
 [node name="Oval Office" type="Node2D" unique_id=604840586]
 script = ExtResource("1_8gbba")
 
@@ -158,22 +162,34 @@ text = "Population:"
 
 [node name="Likedness" type="Label" parent="Stats/HBox/Labels" unique_id=1836094860]
 layout_mode = 2
-text = "Likedness:"
+text = "Popularity: "
 
 [node name="Values" type="VBoxContainer" parent="Stats/HBox" unique_id=1738563570]
 layout_mode = 2
 
 [node name="Economy" type="Label" parent="Stats/HBox/Values" unique_id=1913206562]
 layout_mode = 2
-text = "100%"
+text = "60.0%"
 horizontal_alignment = 2
 
 [node name="Population" type="Label" parent="Stats/HBox/Values" unique_id=1167331951]
 layout_mode = 2
-text = "100%"
+text = "80.0%"
 horizontal_alignment = 2
 
 [node name="Likedness" type="Label" parent="Stats/HBox/Values" unique_id=739409286]
 layout_mode = 2
-text = "100%"
+text = "90.0%"
 horizontal_alignment = 2
+
+[node name="Timer" type="Label" parent="." unique_id=1347687265]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 576.0
+offset_right = 616.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "0.00s"
+label_settings = SubResource("LabelSettings_8gbba")
+horizontal_alignment = 1

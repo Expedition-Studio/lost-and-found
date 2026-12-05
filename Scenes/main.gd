@@ -1,20 +1,22 @@
 extends Node2D
 
 signal lft_clck
+signal choiceButton(arr: Array)
 
 @export var events: Array[Dictionary] = [
 	{
 		"speaker": "Assistant",
 		"text": ["Economy crashed!", "What do you do??"],
 		"choices": ["", ["Sell youngest child?", "Run a Hackathon?", "Become a dictatorship?"]],
-		"rewards": [[], [["+e -p -l"], ["+p -e"], ["-p -e +l"]]]
+		"rewards": [[], ["+e -p -l", "+p -e +l", "-p -e +l"]]
 	}
 ]
 var stats = {
-	"p": 100.0,
-	"e": 100.0,
-	"l": 100.0
+	"p": 80.0,
+	"e": 60.0,
+	"l": 90.0
 }
+var time_rate = 1.0
 
 func _ready() -> void:
 	$President/Sprite2D.texture = Global.fetch_pres()
@@ -38,21 +40,24 @@ func random_event():
 		if eventing: return
 		var event = events[randi_range(0, len(events) - 1)]
 		eventing = true
+		time_rate = 0.15
 		$Text.show()
 		$Text/Container/Speaker.text = event['speaker']
 		for indx in range(len(event['text'])):
 			$Text/Container/Text.text = event['text'][indx]
 			if event['choices'][indx]:
-				for choice in event['choices'][indx]:
+				for i in len(event['choices'][indx]):
 					var btn = Button.new()
-					btn.text = choice
+					btn.text = event['choices'][indx][i]
 					$Text/Container/BtnCont.add_child(btn)
-					btn.connect('pressed', Callable(lft_clck.emit))
-			await lft_clck
+					btn.connect('pressed', Callable(choiceButton.emit.bind(event['rewards'][indx][i])))
+				parse_rewards(await choiceButton)
+			else: await lft_clck
 			for child in $Text/Container/BtnCont.get_children():
 				child.queue_free()
 			await get_tree().create_timer(0.5).timeout
 		$Text.hide()
+		time_rate = 1.0
 		eventing = false
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -60,4 +65,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		lft_clck.emit()
 
 func parse_rewards(rewardArray: String) -> void:
-	for reward in rewardArray.split(" "): stats[reward[1]] += 2 * (-1 if reward[0] == "-" else 1)
+	for reward in rewardArray.split(" "): stats[reward[1]] += (2 * randf() + 1) * (-1 if reward[0] == "-" else 1)
+	$Stats/HBox/Values/Economy.text = ("%.1f" % stats["e"]) + "%"
+	$Stats/HBox/Values/Population.text = ("%.1f" % stats["p"]) + "%"
+	$Stats/HBox/Values/Likedness.text = ("%.1f" % stats["l"]) + "%"
+
+var playtime = 0.0
+func _process(delta: float) -> void:
+	playtime += (delta * time_rate)
+	$Timer.text = "%.0f/365 days" % (playtime / 5.0)
