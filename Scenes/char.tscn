@@ -857,3 +857,7 @@ vertical_alignment = 1
 [node name="3" type="Button" parent="Panel/HBox/Candidate3" unique_id=1563794658]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+
+[connection signal="pressed" from="Panel/HBox/Candidate1/1" to="." method="_candidate" binds= [1]]
+[connection signal="pressed" from="Panel/HBox/Candidate2/2" to="." method="_candidate" binds= [2]]
+[connection signal="pressed" from="Panel/HBox/Candidate3/3" to="." method="_candidate" binds= [3]]

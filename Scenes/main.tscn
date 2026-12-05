@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cj0q6xvu84f0n"]
 
+[ext_resource type="Script" uid="uid://dmw3m8ewbtmv6" path="res://Scenes/main.gd" id="1_8gbba"]
 [ext_resource type="Texture2D" uid="uid://m5vqsbn4c5rn" path="res://assets/betteroffice.png" id="1_bo1nx"]
-[ext_resource type="Texture2D" uid="uid://ddgd4l0opitif" path="res://icon.svg" id="2_8gbba"]
+[ext_resource type="Texture2D" uid="uid://bhto5i70h68iv" path="res://assets/henry.png" id="3_8gbba"]
 
 [node name="Oval Office" type="Node2D" unique_id=604840586]
+script = ExtResource("1_8gbba")
 
 [node name="Office" type="Sprite2D" parent="." unique_id=477952039]
 position = Vector2(4, -68)
@@ -14,6 +16,6 @@ centered = false
 [node name="President" type="Node2D" parent="." unique_id=1740907765]
 
 [node name="Sprite2D" type="Sprite2D" parent="President" unique_id=1735197125]
-position = Vector2(589.75, 390)
-scale = Vector2(0.8242187, 0.74999994)
-texture = ExtResource("2_8gbba")
+position = Vector2(589.75, 388.00003)
+scale = Vector2(2, 1.82)
+texture = ExtResource("3_8gbba")

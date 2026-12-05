@@ -1,3 +1,13 @@
 extends Node
 
 var candidate = 1
+
+func fetch_pres() -> CompressedTexture2D:
+	match candidate:
+		1:
+			return preload("res://assets/jack.png")
+		2:
+			return preload("res://assets/henry.png")
+		3:
+			return preload("res://assets/philip.png")
+	return load("res://icon.svg")
