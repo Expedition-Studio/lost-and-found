@@ -2,10 +2,23 @@
 
 [ext_resource type="Script" uid="uid://co0nhs7mt8f7d" path="res://UI/credits.gd" id="1_nw1lt"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_h2o8h"]
-font_size = 32
-outline_size = 3
-outline_color = Color(0.76872903, 0.768729, 0.768729, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nw1lt"]
+bg_color = Color(0.3947063, 0.067372814, 0.26543623, 0.11764706)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="Gradient" id="Gradient_p8ccj"]
+offsets = PackedFloat32Array(0.49, 0.5)
+colors = PackedColorArray(0.7019608, 0.09803922, 0.25882354, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nw1lt"]
+gradient = SubResource("Gradient_p8ccj")
+width = 1152
+height = 648
+fill_to = Vector2(0, 0.14)
+repeat = 1
 
 [node name="Credits" type="Control" unique_id=270963261]
 layout_mode = 3
@@ -16,31 +29,57 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_nw1lt")
 
-[node name="Label" type="Label" parent="." unique_id=783243815]
+[node name="Script" type="RichTextLabel" parent="." unique_id=1932689436]
 custom_minimum_size = Vector2(1152, 0)
+custom_maximum_size = Vector2(-1, 600)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 24.0
+offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_nw1lt")
+bbcode_enabled = true
 text = "CREDITS:
 
 Main Art:
 Eloise
 
 Sub Art:
-Freddie
+[color=#E6EEC9]Freddie[/color]
 
 Main Code:
 Alex
 
 Sub Code:
-Freddie
+[color=#E6EEC9]Freddie[/color]
 
 Inspiration:
-Freddie
-"
-label_settings = SubResource("LabelSettings_h2o8h")
+[color=#E6EEC9]Freddie[/color]
+[color=#B31942]Don[color=#0A3161]ald Tr[color=#FFFFFF]ump[/color][/color][/color]
+Mr. J. Bashir (Maths Teacher)"
+scroll_active = false
+scroll_following_visible_characters = true
 horizontal_alignment = 1
-autowrap_mode = 3
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Leave" type="Button" parent="." unique_id=7129991]
+visible = false
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Back"
+
+[node name="Flag" type="Sprite2D" parent="." unique_id=2035834216]
+modulate = Color(1, 1, 1, 0.09411765)
+z_index = -10
+texture = SubResource("GradientTexture2D_nw1lt")
+centered = false
+
+[connection signal="pressed" from="Leave" to="." method="_on_leave_pressed"]
