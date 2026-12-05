@@ -65,6 +65,10 @@ _data = {
 &"sway": SubResource("Animation_jjvhh")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_jjvhh"]
+font_size = 32
+font_color = Color(1, 0.23529412, 1, 1)
+
 [sub_resource type="Theme" id="Theme_8gbba"]
 Label/colors/font_color = Color(0.5494406, 0.060846165, 0.2846559, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
@@ -112,19 +116,24 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 76.0
+offset_right = -76.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Speaker" type="Label" parent="Text/Container" unique_id=1377940497]
 layout_mode = 2
+label_settings = SubResource("LabelSettings_jjvhh")
 
 [node name="Text" type="Label" parent="Text/Container" unique_id=1942650445]
+custom_minimum_size = Vector2(1000, 0)
 layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="BtnCont" type="HBoxContainer" parent="Text/Container" unique_id=542731627]
 layout_mode = 2
+alignment = 1
 
 [node name="Stats" type="Control" parent="." unique_id=565877405]
 layout_mode = 3

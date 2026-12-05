@@ -76,10 +76,10 @@ visible_characters = 0
 visible_ratio = 0.0
 
 [node name="Leave" type="Button" parent="." unique_id=7129991]
-visible = false
 layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
+scale = Vector2(3, 3)
 text = "Back"
 
 [node name="Flag" type="Sprite2D" parent="." unique_id=2035834216]
