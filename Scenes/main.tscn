@@ -2,7 +2,68 @@
 
 [ext_resource type="Script" uid="uid://dmw3m8ewbtmv6" path="res://Scenes/main.gd" id="1_8gbba"]
 [ext_resource type="Texture2D" uid="uid://m5vqsbn4c5rn" path="res://assets/betteroffice.png" id="1_bo1nx"]
-[ext_resource type="Texture2D" uid="uid://bhto5i70h68iv" path="res://assets/henry.png" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://b1bkxsqvl26fm" path="res://assets/philip.png" id="3_8gbba"]
+
+[sub_resource type="Animation" id="Animation_8gbba"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("President/Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("President/Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 1.82)]
+}
+
+[sub_resource type="Animation" id="Animation_jjvhh"]
+resource_name = "sway"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("President/Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.008726646259971648, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("President/Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 1.82), Vector2(2.05, 1.866), Vector2(2, 1.82)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kry3j"]
+_data = {
+&"RESET": SubResource("Animation_8gbba"),
+&"sway": SubResource("Animation_jjvhh")
+}
 
 [node name="Oval Office" type="Node2D" unique_id=604840586]
 script = ExtResource("1_8gbba")
@@ -19,3 +80,6 @@ centered = false
 position = Vector2(589.75, 388.00003)
 scale = Vector2(2, 1.82)
 texture = ExtResource("3_8gbba")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=286400790]
+libraries/ = SubResource("AnimationLibrary_kry3j")
