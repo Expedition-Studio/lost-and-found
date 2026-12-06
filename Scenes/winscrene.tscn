@@ -33,10 +33,14 @@ offset_bottom = 370.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="Panel" unique_id=1590768595]
+[node name="Label" type="RichTextLabel" parent="Panel" unique_id=1027479209]
+custom_minimum_size = Vector2(500, 400)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="Panel" unique_id=226083162]
 layout_mode = 1

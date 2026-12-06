@@ -8,6 +8,7 @@ var stats = {
 	"l": 90.0,
 	"c": 10.0
 }
+var counter = 0
 
 func fetch_pres() -> CompressedTexture2D:
 	match candidate:

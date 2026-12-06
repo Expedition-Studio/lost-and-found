@@ -241,6 +241,7 @@ func end_game(reason: String) -> void:
 	state = "ended"
 	Engine.time_scale = 1.0
 	Global.stats = stats
+	Global.counter = counter
 	Global.ending = reason
 	get_tree().change_scene_to_file("res://Scenes/winscrene.tscn")
 

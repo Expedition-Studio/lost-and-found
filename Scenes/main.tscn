@@ -255,7 +255,7 @@ horizontal_alignment = 1
 process_callback = 0
 wait_time = 8.0
 
-[connection signal="pressed" from="President/Button" to="." method="_on_pres_pressed"]
 [connection signal="pressed" from="President/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="President/Button" to="." method="_on_pres_pressed"]
 [connection signal="pressed" from="Text/Next" to="." method="_on_next_pressed"]
 [connection signal="timeout" from="TimerTimer" to="." method="_on_timer_timer_timeout"]

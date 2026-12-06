@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://gvh7n2muwrwg"]
+
+[ext_resource type="Script" uid="uid://cugrivtakglc3" path="res://Scenes/winscrene.gd" id="1_q1uem"]
+[ext_resource type="Texture2D" uid="uid://m5vqsbn4c5rn" path="res://assets/betteroffice.png" id="2_fjt2e"]
+[ext_resource type="Texture2D" uid="uid://b1bkxsqvl26fm" path="res://assets/philip.png" id="2_ioota"]
+
+[node name="winscrene" type="Node2D" unique_id=1863206184]
+script = ExtResource("1_q1uem")
+
+[node name="Office" type="Sprite2D" parent="." unique_id=679622654]
+position = Vector2(4, -68)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_fjt2e")
+centered = false
+
+[node name="President" type="Node2D" parent="." unique_id=602641032]
+
+[node name="Sprite2D" type="Sprite2D" parent="President" unique_id=1272414580]
+position = Vector2(589.75, 388.00003)
+scale = Vector2(2, 1.82)
+texture = ExtResource("2_ioota")
+
+[node name="Panel" type="Panel" parent="." unique_id=1526400016]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 339.0
+offset_top = 370.0
+offset_right = 839.0
+offset_bottom = 370.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="RichTextLabel" parent="Panel" unique_id=1027479209]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Button" type="Button" parent="Panel" unique_id=226083162]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -51.0
+offset_right = 44.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Play Again"
+
+[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]
