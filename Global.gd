@@ -28,4 +28,5 @@ func match_blink() -> CompressedTexture2D:
 			return preload("res://assets/henry-blink.png")
 		3:
 			return preload("res://assets/philip-blink.png")
+
 	return load("res://icon.svg")
