@@ -69,6 +69,11 @@ _data = {
 font_size = 32
 font_color = Color(1, 0.23529412, 1, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_kry3j"]
+font_size = 64
+font_color = Color(1, 0.09019608, 0.050980393, 1)
+outline_size = 5
+
 [sub_resource type="Theme" id="Theme_8gbba"]
 Label/colors/font_color = Color(0.5494406, 0.060846165, 0.2846559, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
@@ -106,15 +111,14 @@ offset_bottom = 435.0
 libraries/ = SubResource("AnimationLibrary_kry3j")
 
 [node name="Text" type="Panel" parent="." unique_id=553521665]
-visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 38.0
+offset_left = 90.0
 offset_top = 450.0
-offset_right = 1190.0
+offset_right = 1089.9998
 offset_bottom = 750.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -152,6 +156,23 @@ layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
 text = "NEXT"
+
+[node name="Forgot" type="Label" parent="Text" unique_id=818110499]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -256.0
+offset_right = 48.0
+offset_bottom = -233.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "FORGOTTEN"
+label_settings = SubResource("LabelSettings_kry3j")
 
 [node name="Stats" type="Control" parent="." unique_id=565877405]
 layout_mode = 3
@@ -237,3 +258,4 @@ wait_time = 8.0
 [connection signal="pressed" from="President/Button" to="." method="_on_pres_pressed"]
 [connection signal="pressed" from="President/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Text/Next" to="." method="_on_next_pressed"]
+[connection signal="timeout" from="TimerTimer" to="." method="_on_timer_timer_timeout"]

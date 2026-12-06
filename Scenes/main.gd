@@ -184,6 +184,7 @@ func random_event():
 		eventing = true
 		state = "event"
 		time_rate = 0.5
+		$Text/Forgot.hide()
 		$Text.show()
 		$Text/Container/Speaker.text = event['speaker']
 		for indx in range(len(event['text'])):
@@ -263,3 +264,8 @@ func _on_button_pressed() -> void:
 
 func _on_next_pressed() -> void:
 	lft_clck.emit()
+
+func _on_timer_timer_timeout() -> void:
+	$Text/Forgot.show()
+	await get_tree().create_timer(0.5).timeout
+	$Text/Forgot.hide()
