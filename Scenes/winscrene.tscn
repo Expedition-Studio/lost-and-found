@@ -46,12 +46,11 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -44.0
-offset_top = -31.0
+offset_top = -51.0
 offset_right = 44.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, -20)
 text = "Play Again"
 
 [connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]

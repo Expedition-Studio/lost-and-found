@@ -16,12 +16,12 @@ func _ready() -> void:
 		$Panel/Label.text = "Impeached!"
 	elif Global.ending == "chaos" or Global.stats['c'] / total >= 0.812:
 		$Panel/Label.text = "The Johnny Files got leaked!!"
-	elif Global.stats['l'] / total >= 0.756 and Global.stats['p'] >= 40.0:
+	elif Global.stats['l'] >= 80.0 and Global.stats['p'] >= 40.0:
 		$Panel/Label.text = "The people love you!"
 	elif Global.stats['e'] > 92.0 and Global.stats['l'] > 40:
 		$Panel/Label.text = "The economy is booming! Well done for undoing Trump."
 	elif Global.stats['p'] < 36.4:
-		$Panel/Label.text = "Where'd everyone go?"
+		$Panel/Label.text = "Ghost town..."
 	elif Global.stats['e'] < 40.0:
 		$Panel/Label.text = "Where's Trump? We need him back."
 	elif Global.stats['p'] > 98.0:
