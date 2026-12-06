@@ -26,3 +26,22 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not $AnimationPlayer.is_playing():
 		get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
+func rave():
+	for e in range(14):
+		for i in range(2):
+			var light = find_child("D%d" % (i + 1))
+			light.color.r = randf_range(0.35, 0.7)
+			await get_tree().process_frame
+			light.color.g = randf_range(0.35, 0.7)
+			await get_tree().process_frame
+			light.color.b = randf_range(0.35, 0.7)
+			await get_tree().process_frame
+		await get_tree().process_frame
+	for e in range(10):
+		for i in range(2):
+			var light = find_child("D%d" % (i + 1))
+			light.color.r = lerp(light.color.r, 0.0, 0.1)
+			light.color.g = lerp(light.color.g, 0.0, 0.1)
+			light.color.b = lerp(light.color.b, 0.0, 0.1)
+			await get_tree().process_frame
