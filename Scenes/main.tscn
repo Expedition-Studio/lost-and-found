@@ -226,15 +226,6 @@ text = "0/365 days"
 label_settings = SubResource("LabelSettings_8gbba")
 horizontal_alignment = 1
 
-[node name="2X" type="Button" parent="." unique_id=682044727]
-offset_left = 710.0
-offset_top = 12.0
-offset_right = 789.0
-offset_bottom = 43.0
-text = "2X Speed"
-
 [connection signal="pressed" from="President/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="President/Button" to="." method="_on_pres_pressed"]
 [connection signal="pressed" from="Text/Next" to="." method="_on_next_pressed"]
-[connection signal="button_down" from="2X" to="." method="_on_x_button_down"]
-[connection signal="button_up" from="2X" to="." method="_on_x_button_up"]
