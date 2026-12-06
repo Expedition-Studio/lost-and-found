@@ -61,7 +61,7 @@ var eventing = false
 func random_event():
 	while true:
 		await get_tree().create_timer(randi_range(10, 15)).timeout
-		if eventing: return
+		while eventing: await get_tree().create_timer(0.5).timeout
 		var event = events[randi_range(0, len(events) - 1)]
 		eventing = true
 		time_rate = 0.15
@@ -74,7 +74,8 @@ func random_event():
 					var btn = Button.new()
 					btn.text = event['choices'][indx][i]
 					$Text/Container/BtnCont.add_child(btn)
-					btn.connect('pressed', Callable(choiceButton.emit.bind(event['rewards'][indx][i])))
+					if event['rewards'][indx][i]: btn.connect('pressed', Callable(choiceButton.emit.bind(event['rewards'][indx][i])))
+					else: break
 				parse_rewards(await choiceButton)
 			else: await lft_clck
 			for child in $Text/Container/BtnCont.get_children():
@@ -106,7 +107,6 @@ func _on_pres_pressed() -> void:
 	for i in range(10):
 		$President/Sprite2D.scale -= Vector2(0.05, 0.05)
 		await get_tree().process_frame
-
 
 func _on_button_pressed() -> void:
 	counter += 1
