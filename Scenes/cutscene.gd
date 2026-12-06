@@ -2,6 +2,8 @@ extends Node2D
 
 const TRUMP = preload("res://assets/trump.png")
 const TRUMP_BLINK = preload("res://assets/trump-blink.png")
+const DOOD_SWEEP  = preload("res://assets/dood-sweep.png")
+const DOOD_SWEEP2  = preload("res://assets/dood-sweep2.png")
 
 func blink_loop():
 	while is_inside_tree():
@@ -9,6 +11,14 @@ func blink_loop():
 		$Player/Sprite2D.texture = Global.match_blink()
 		await get_tree().create_timer(randf_range(0.1, 0.3)).timeout
 		$Player/Sprite2D.texture = Global.fetch_pres()
+		
+func sweep_loop() -> void:
+	$Security/Sprite2D.texture = DOOD_SWEEP
+	while is_inside_tree():
+		await get_tree().create_timer(randf_range(0.2, 0.8)).timeout
+		$Security/Sprite2D.texture = DOOD_SWEEP
+		await get_tree().create_timer(randf_range(0.2, 0.8)).timeout
+		$Security/Sprite2D.texture = DOOD_SWEEP2
 
 func _ready() -> void:
 	$President/Sprite2D.texture = TRUMP

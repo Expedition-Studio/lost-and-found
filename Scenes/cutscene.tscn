@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cwymo0nhdw8aw" path="res://assets/henry-blink.png" id="4_iy4n7"]
 [ext_resource type="Texture2D" uid="uid://cif2xd5ug6op2" path="res://assets/trump-fall.png" id="4_j6j7k"]
 [ext_resource type="AudioStream" uid="uid://dx8bguux5k7ow" path="res://assets/chicken-nugget.mp3" id="5_j1a0j"]
+[ext_resource type="Texture2D" uid="uid://mxun8384nnn1" path="res://assets/dood.png" id="6_20k8y"]
 
 [sub_resource type="Animation" id="Animation_8gbba"]
 length = 0.001
@@ -153,6 +154,30 @@ tracks/11/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Security/Sprite2D:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1336, 588)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Security/Sprite2D:texture")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_20k8y")]
+}
 
 [sub_resource type="Animation" id="Animation_jjvhh"]
 resource_name = "sway"
@@ -181,6 +206,12 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(2, 1.82), Vector2(2.05, 1.866), Vector2(2, 1.82)]
 }
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k6rhx"]
+load_path = "res://.godot/imported/dood.png-2b18e346c3bdbdbd5953a21ea333c690.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_20k8y"]
+load_path = "res://.godot/imported/dood.png-2b18e346c3bdbdbd5953a21ea333c690.ctex"
 
 [sub_resource type="Animation" id="Animation_j6j7k"]
 resource_name = "walk"
@@ -252,10 +283,10 @@ tracks/5/path = NodePath("President/Sprite2D2:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(7.3493, 8.03, 10, 10.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(7.3493, 8.03, 10, 10.6, 12.028395, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(191, 579.00006), Vector2(342.0747, 244.19788), Vector2(160, 543), Vector2(191, 579.00006)]
+"values": [Vector2(191, 579.00006), Vector2(342.0747, 244.19788), Vector2(160, 543), Vector2(191, 579.00006), Vector2(191, 579.00006), Vector2(-312.99997, 579.0001)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -317,18 +348,42 @@ tracks/10/keys = {
 "update": 0,
 "values": [0.0, 0.0, -25.0]
 }
-tracks/11/type = "method"
+tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath(".")
+tracks/11/path = NodePath("Security/Sprite2D:position")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(7.4666667),
+"times": PackedFloat32Array(0, 10.033308, 12, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1336, 588), Vector2(1336, 588), Vector2(349.00006, 588), Vector2(-154.99991, 588)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Security/Sprite2D:texture")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 12.009545),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("CompressedTexture2D_k6rhx"), SubResource("CompressedTexture2D_20k8y")]
+}
+tracks/13/type = "method"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath(".")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(12),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"rave"
+"method": &"sweep_loop"
 }]
 }
 
@@ -341,7 +396,7 @@ _data = {
 
 [node name="Trump" type="Node2D" unique_id=1319817425]
 script = ExtResource("1_jd5kf")
-metadata/_edit_horizontal_guides_ = [443.0]
+metadata/_edit_horizontal_guides_ = [443.0, 646.0]
 
 [node name="Office" type="Sprite2D" parent="." unique_id=2104596752]
 position = Vector2(4, -68)
@@ -369,6 +424,13 @@ texture = ExtResource("4_j6j7k")
 position = Vector2(953, 806)
 scale = Vector2(2, 1.82)
 texture = ExtResource("4_iy4n7")
+
+[node name="Security" type="Node2D" parent="." unique_id=1486361420]
+
+[node name="Sprite2D" type="Sprite2D" parent="Security" unique_id=245965499]
+position = Vector2(1336, 588)
+scale = Vector2(2, 1.82)
+texture = ExtResource("6_20k8y")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1920776904]
 libraries/ = SubResource("AnimationLibrary_iy4n7")
