@@ -10,25 +10,31 @@ var counter = 0
 		"speaker": "Assistant",
 		"text": ["Economy crashed!", "What do you do??"],
 		"choices": ["", ["Sell youngest child?", "Run a Hackathon?", "Become a dictatorship?"]],
-		"rewards": [[], ["+e -p -l", "+p -e +l", "-p -e +l"]]
+		"rewards": [[], ["+e -p -l", "+p -e +l +c +c", "-p -e +l +c"]]
 	},
 	{
 		"speaker": "Assistant",
 		"text": ["The people are in a state of outrage.", "Soon they will be upon us."],
 		"choices": ["", ["Prepare the firing squad.", "Give me a sword and shield.", "Nuke a random state to scare them off."]],
-		"rewards": [[], ["-p -p -p -e -l", "-p +l", "-p -e -e -e -l -l"]]
+		"rewards": [[], ["-p -p -p -e -l", "-p +l +c", "-p -e -e -e -l -l +c"]]
 	},
 	{
 		"speaker": "Assistant",
 		"text": ["Your last born has caught a highly contagious disease."],
-		"choices": ["", ["Ignore them.", "Firing squad.", "Get the cure."]],
-		"rewards": [[], ["-p -l -l", "-e -p -l -l -l", "-e -e -e -l -l -l"]]
+		"choices": [["Ignore them.", "Firing squad.", "Get the cure."]],
+		"rewards": [["-p -l -l", "-e -p -l -l -l +c", "-e -e -e -l -l -l -c"]]
 	},
 	{
 		"speaker": "Assistant",
 		"text": ["I want a raise."],
-		"choices": ["Give a $1 raise.", "Give a $500 raise.", "Fire them."],
-		"rewards": ["-e -l -l", "-e -e +l", "+e -l -l -p -l"]
+		"choices": [["Give a $1 raise.", "Give a $500 raise.", "Fire them."]],
+		"rewards": [["-e -l -l -c", "-e -e +l -c", "+e -l -l -p -l +c"]]
+	},
+	{
+		"speaker": "Priest",
+		"text": ["You have a funeral of your ally's king to attend."],
+		"choices": [["Shoot the priest.", "Run away.", "Attend a day late."]],
+		"rewards": [["-e -l -l -l +c +c +c +c -p", "+c +c +c +c +c -p -l", "+c -l -l -e"]]
 	}
 	
 ]
@@ -71,12 +77,15 @@ func random_event():
 			$Text/Container/Text.text = event['text'][indx]
 			if event['choices'][indx]:
 				for i in len(event['choices'][indx]):
-					var btn = Button.new()
-					btn.text = event['choices'][indx][i]
-					$Text/Container/BtnCont.add_child(btn)
-					if event['rewards'][indx][i]: btn.connect('pressed', Callable(choiceButton.emit.bind(event['rewards'][indx][i])))
+					if i < len(event['rewards'][indx]):
+						var btn = Button.new()
+						btn.text = event['choices'][indx][i]
+						$Text/Container/BtnCont.add_child(btn)
+						var reward = event['rewards'][indx][i]
+						btn.pressed.connect(func(): choiceButton.emit(reward))
 					else: break
-				parse_rewards(await choiceButton)
+				var cReward = await choiceButton
+				parse_rewards(cReward)
 			else: await lft_clck
 			for child in $Text/Container/BtnCont.get_children():
 				child.queue_free()
@@ -94,11 +103,15 @@ func parse_rewards(rewardArray: String) -> void:
 	$Stats/HBox/Values/Economy.text = ("%.1f" % stats["e"]) + "%"
 	$Stats/HBox/Values/Population.text = ("%.1f" % stats["p"]) + "%"
 	$Stats/HBox/Values/Likedness.text = ("%.1f" % stats["l"]) + "%"
+	$Stats/HBox/Values/Chaos.text = ("%.1f" % stats["c"]) + "%"
 
 var playtime = 0.0
 func _process(delta: float) -> void:
 	playtime += (delta * time_rate)
-	$Timer.text = "%.0f/365 days" % (playtime / 5.0)
+	$Timer.text = "%.0f/365 days" % (playtime / 3.0)
+	if playtime / 3.0 > 365:
+		Global.stats = stats
+		get_tree().change_scene_to_file("res://Scenes/winscene.tscn")
 
 func _on_pres_pressed() -> void:
 	for i in range(5):
@@ -110,11 +123,13 @@ func _on_pres_pressed() -> void:
 
 func _on_button_pressed() -> void:
 	counter += 1
-	if counter == 1000:
-		print("you have no life gng")
-		parse_rewards("+e +e +e +p +p +p +l +l +l")
-	else:
-		print(counter)
+	if counter == 1000: parse_rewards("+e +e +e +p +p +p +l +l +l")
 
 func _on_next_pressed() -> void:
 	lft_clck.emit()
+
+func _on_x_button_down() -> void:
+	Engine.time_scale = 2.0
+
+func _on_x_button_up() -> void:
+	Engine.time_scale = 1.0

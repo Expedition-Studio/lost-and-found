@@ -1,6 +1,12 @@
 extends Node
 
 var candidate = 1
+var stats = {
+	"p": 80.0,
+	"e": 60.0,
+	"l": 90.0,
+	"c": 10.0
+}
 
 func fetch_pres() -> CompressedTexture2D:
 	match candidate:

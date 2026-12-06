@@ -187,6 +187,10 @@ text = "Population:"
 layout_mode = 2
 text = "Popularity: "
 
+[node name="Chaos" type="Label" parent="Stats/HBox/Labels" unique_id=2026996185]
+layout_mode = 2
+text = "Chaos: "
+
 [node name="Values" type="VBoxContainer" parent="Stats/HBox" unique_id=1738563570]
 layout_mode = 2
 
@@ -205,6 +209,11 @@ layout_mode = 2
 text = "90.0%"
 horizontal_alignment = 2
 
+[node name="Chaos" type="Label" parent="Stats/HBox/Values" unique_id=1640724708]
+layout_mode = 2
+text = "10.0%"
+horizontal_alignment = 2
+
 [node name="Timer" type="Label" parent="." unique_id=1347687265]
 anchors_preset = 5
 anchor_left = 0.5
@@ -213,10 +222,19 @@ offset_left = 576.0
 offset_right = 616.0
 offset_bottom = 23.0
 grow_horizontal = 2
-text = "0.00s"
+text = "0/365 days"
 label_settings = SubResource("LabelSettings_8gbba")
 horizontal_alignment = 1
+
+[node name="2X" type="Button" parent="." unique_id=682044727]
+offset_left = 710.0
+offset_top = 12.0
+offset_right = 789.0
+offset_bottom = 43.0
+text = "2X Speed"
 
 [connection signal="pressed" from="President/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="President/Button" to="." method="_on_pres_pressed"]
 [connection signal="pressed" from="Text/Next" to="." method="_on_next_pressed"]
+[connection signal="button_down" from="2X" to="." method="_on_x_button_down"]
+[connection signal="button_up" from="2X" to="." method="_on_x_button_up"]
