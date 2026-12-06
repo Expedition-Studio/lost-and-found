@@ -174,6 +174,7 @@ func _ready() -> void:
 
 var eventing = false
 var deck = []
+var pending_rewards = []
 func random_event():
 	while is_visible_in_tree():
 		while eventing: await get_tree().create_timer(0.5).timeout
@@ -198,10 +199,12 @@ func random_event():
 						var reward = event['rewards'][indx][i]
 						btn.pressed.connect(func(): choiceButton.emit(reward))
 					else: break
+				pending_rewards = event['rewards'][indx]
 				$TimerTimer.start()
 				$Text/Container/ClickTime.show()
-				get_tree().create_timer(8.0).timeout.connect(func(): choiceButton.emit(event['rewards'][indx].pick_random()))
 				var cReward = await choiceButton
+				pending_rewards = []
+				$TimerTimer.stop()
 				$Text/Container/ClickTime.hide()
 				parse_rewards(cReward)
 				for child in $Text/Container/BtnCont.get_children():
@@ -266,6 +269,7 @@ func _on_next_pressed() -> void:
 	lft_clck.emit()
 
 func _on_timer_timer_timeout() -> void:
+	$TimerTimer.stop()
+	if pending_rewards.is_empty(): return
 	$Text/Forgot.show()
-	await get_tree().create_timer(0.5).timeout
-	$Text/Forgot.hide()
+	choiceButton.emit(pending_rewards.pick_random())
