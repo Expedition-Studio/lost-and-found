@@ -231,10 +231,10 @@ func parse_rewards(rewardArray: String) -> void:
 	check_lose()
 
 func check_lose() -> void:
-	if stats["e"] <= 0: end_game("bankrupt")
+	if stats["e"] <= -15: end_game("bankrupt")
 	elif stats["p"] <= 0: end_game("empty")
-	elif stats["l"] <= 0: end_game("impeached")
-	elif stats["c"] >= 100: end_game("chaos")
+	elif stats["l"] <= -2: end_game("impeached")
+	elif stats["c"] >= 105: end_game("chaos")
 
 func end_game(reason: String) -> void:
 	if state == "ended": return
