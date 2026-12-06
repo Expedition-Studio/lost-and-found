@@ -54,7 +54,7 @@ func _ready() -> void:
 	if Global.candidate == 2:
 		$President/Sprite2D.global_position.y += 3
 	random_event()
-	while true:
+	while is_visible_in_tree():
 		await get_tree().create_timer(randf_range(3.0, 7.1)).timeout
 		$President/Sprite2D.texture = Global.match_blink()
 		await get_tree().create_timer(randf_range(0.1, 0.3)).timeout
@@ -66,7 +66,7 @@ func _ready() -> void:
 
 var eventing = false
 func random_event():
-	while true:
+	while is_visible_in_tree():
 		await get_tree().create_timer(randi_range(5, 10)).timeout
 		while eventing: await get_tree().create_timer(0.5).timeout
 		var event = events[randi_range(0, len(events) - 1)]
