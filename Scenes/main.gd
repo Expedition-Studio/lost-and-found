@@ -224,7 +224,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func parse_rewards(rewardArray: String) -> void:
 	for reward in rewardArray.split(" "): stats[reward[1]] += (4 * randf() + 3) * (-1 if reward[0] == "-" else 1)
-	for key in stats: stats[key] = clamp(stats[key], 0.0, 100.0)
 	$Stats/HBox/Values/Economy.text = ("%.1f" % stats["e"]) + "%"
 	$Stats/HBox/Values/Population.text = ("%.1f" % stats["p"]) + "%"
 	$Stats/HBox/Values/Likedness.text = ("%.1f" % stats["l"]) + "%"
