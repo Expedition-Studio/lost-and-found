@@ -43,7 +43,7 @@ func _ready() -> void:
 	else:
 		ending_text = "How dull... you didn't really do anything, did you?"
 
-	$Panel/Label.text = ("[b]" + ending_text + "[/b]" + "\n\n Economy: " + str(Global.stats["e"]) +"\n Population: " + str(Global.stats["p"]) +"\n Popularity: " + str(Global.stats["l"]) +"\n Chaos: " + str(Global.stats["c"]) + "\n\n And don't forget the most important stat of all!!! \n\n Counter: " + str(Global.counter))
+	$Panel/Label.text = "[b]%s[/b]\n\nEconomy: %.1f\nPopulation: %.1f\nPopularity: %.1f\nChaos: %.1f\n\nAnd don't forget the most important stat of all!!! \n\n Counter: %d" % [ending_text, Global.stats["e"], Global.stats["p"], Global.stats["l"], Global.stats["c"], Global.counter]
 
 func _on_audio_stream_player_finished() -> void:
 	$AudioStreamPlayer.play()
