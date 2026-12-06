@@ -143,6 +143,10 @@ autowrap_mode = 3
 layout_mode = 2
 alignment = 1
 
+[node name="ClickTime" type="Label" parent="Text/Container" unique_id=800127982]
+layout_mode = 2
+horizontal_alignment = 2
+
 [node name="Next" type="Button" parent="Text" unique_id=955837097]
 layout_mode = 0
 offset_right = 8.0
@@ -226,6 +230,10 @@ text = "0/365 days"
 label_settings = SubResource("LabelSettings_8gbba")
 horizontal_alignment = 1
 
-[connection signal="pressed" from="President/Button" to="." method="_on_button_pressed"]
+[node name="TimerTimer" type="Timer" parent="." unique_id=1051161835]
+process_callback = 0
+wait_time = 8.0
+
 [connection signal="pressed" from="President/Button" to="." method="_on_pres_pressed"]
+[connection signal="pressed" from="President/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Text/Next" to="." method="_on_next_pressed"]

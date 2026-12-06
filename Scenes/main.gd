@@ -197,7 +197,11 @@ func random_event():
 						var reward = event['rewards'][indx][i]
 						btn.pressed.connect(func(): choiceButton.emit(reward))
 					else: break
+				$TimerTimer.start()
+				$Text/Container/ClickTime.show()
+				get_tree().create_timer(8.0).timeout.connect(func(): choiceButton.emit(event['rewards'][indx].pick_random()))
 				var cReward = await choiceButton
+				$Text/Container/ClickTime.hide()
 				parse_rewards(cReward)
 				for child in $Text/Container/BtnCont.get_children():
 					child.queue_free()
@@ -243,6 +247,7 @@ func _process(delta: float) -> void:
 	playtime += (delta * time_rate)
 	$Timer.text = "%.0f/365 days" % (playtime / seconds_per_day)
 	if playtime / seconds_per_day > 365: end_game("year_over")
+	$Text/Container/ClickTime.text = "%.2fs to choose" % $TimerTimer.time_left
 
 func _on_pres_pressed() -> void:
 	for i in range(5):
