@@ -211,3 +211,4 @@ label_settings = SubResource("LabelSettings_8gbba")
 horizontal_alignment = 1
 
 [connection signal="pressed" from="President/Button" to="." method="_on_pres_pressed"]
+[connection signal="pressed" from="President/Button" to="." method="_on_button_pressed"]

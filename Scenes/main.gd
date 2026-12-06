@@ -3,6 +3,8 @@ extends Node2D
 signal lft_clck
 signal choiceButton(arr: Array)
 
+var counter = 0
+
 @export var events: Array[Dictionary] = [
 	{
 		"speaker": "Assistant",
@@ -10,11 +12,13 @@ signal choiceButton(arr: Array)
 		"choices": ["", ["Sell youngest child?", "Run a Hackathon?", "Become a dictatorship?"]],
 		"rewards": [[], ["+e -p -l", "+p -e +l", "-p -e +l"]]
 	}
+	
 ]
 var stats = {
 	"p": 80.0,
 	"e": 60.0,
-	"l": 90.0
+	"l": 90.0,
+	"c": 10.0
 }
 var time_rate = 1.0
 
@@ -82,3 +86,12 @@ func _on_pres_pressed() -> void:
 	for i in range(10):
 		$President/Sprite2D.scale -= Vector2(0.05, 0.05)
 		await get_tree().process_frame
+
+
+func _on_button_pressed() -> void:
+	counter += 1
+	if counter == 1000:
+		print("holy fucking shit")
+		print("you have no life gng")
+	else:
+		print(counter)
