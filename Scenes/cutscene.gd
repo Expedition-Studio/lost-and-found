@@ -1,7 +1,5 @@
 extends Node2D
 
-@export var events: Array[String] = []
-
 const TRUMP = preload("res://assets/trump.png")
 const TRUMP_BLINK = preload("res://assets/trump-blink.png")
 
@@ -45,3 +43,6 @@ func rave():
 			light.color.g = lerp(light.color.g, 0.0, 0.1)
 			light.color.b = lerp(light.color.b, 0.0, 0.1)
 			await get_tree().process_frame
+
+func _on_skip_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")

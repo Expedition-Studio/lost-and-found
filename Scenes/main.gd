@@ -11,15 +11,35 @@ var counter = 0
 		"text": ["Economy crashed!", "What do you do??"],
 		"choices": ["", ["Sell youngest child?", "Run a Hackathon?", "Become a dictatorship?"]],
 		"rewards": [[], ["+e -p -l", "+p -e +l", "-p -e +l"]]
+	},
+	{
+		"speaker": "Assistant",
+		"text": ["The people are in a state of outrage.", "Soon they will be upon us."],
+		"choices": ["", ["Prepare the firing squad.", "Give me a sword and shield.", "Nuke a random state to scare them off."]],
+		"rewards": [[], ["-p -p -p -e -l", "-p +l", "-p -e -e -e -l -l"]]
+	},
+	{
+		"speaker": "Assistant",
+		"text": ["Your last born has caught a highly contagious disease."],
+		"choices": ["", ["Ignore them.", "Firing squad.", "Get the cure."]],
+		"rewards": [[], ["-p -l -l", "-e -p -l -l -l", "-e -e -e -l -l -l"]]
+	},
+	{
+		"speaker": "Assistant",
+		"text": ["I want a raise."],
+		"choices": ["Give a $1 raise.", "Give a $500 raise.", "Fire them."],
+		"rewards": ["-e -l -l", "-e -e +l", "+e -l -l -p -l"]
 	}
 	
 ]
+
 var stats = {
 	"p": 80.0,
 	"e": 60.0,
 	"l": 90.0,
 	"c": 10.0
 }
+
 var time_rate = 1.0
 
 func _ready() -> void:
@@ -91,7 +111,10 @@ func _on_pres_pressed() -> void:
 func _on_button_pressed() -> void:
 	counter += 1
 	if counter == 1000:
-		print("holy fucking shit")
 		print("you have no life gng")
+		parse_rewards("+e +e +e +p +p +p +l +l +l")
 	else:
 		print(counter)
+
+func _on_next_pressed() -> void:
+	lft_clck.emit()

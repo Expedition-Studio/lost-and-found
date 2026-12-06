@@ -387,3 +387,12 @@ position = Vector2(1232, 0)
 color = Color(0, 0, 0, 1)
 energy = 0.5
 max_distance = 3.0
+
+[node name="Skip" type="Button" parent="." unique_id=2000497174]
+offset_left = 563.0
+offset_top = 503.0
+offset_right = 618.0
+offset_bottom = 534.0
+text = "SKIP"
+
+[connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]

@@ -783,10 +783,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -391.0
-offset_top = -4.0
-offset_right = 391.0
-offset_bottom = 109.0
+offset_left = -399.0
+offset_top = -46.0
+offset_right = 399.0
+offset_bottom = 151.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 24
@@ -802,13 +802,15 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("4_uydtg")
 
 [node name="Label" type="Label" parent="Panel/HBox/Candidate1" unique_id=463022630]
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
 text = "Jack
 he/him
 
-Brief Description about character"
+A brave man who served 3 years in the army, before apply for presidental status."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="1" type="Button" parent="Panel/HBox/Candidate1" unique_id=689519268]
 custom_minimum_size = Vector2(0, 40)
@@ -824,13 +826,15 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("5_ljijv")
 
 [node name="Label" type="Label" parent="Panel/HBox/Candidate2" unique_id=190792746]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Henry
 he/him
 
-Brief Description about character"
+A young businessman who has a very high charisma, able to persuade his way some voters."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="2" type="Button" parent="Panel/HBox/Candidate2" unique_id=49822228]
 custom_minimum_size = Vector2(0, 40)
@@ -846,13 +850,15 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("6_5mj7n")
 
 [node name="Label" type="Label" parent="Panel/HBox/Candidate3" unique_id=11555958]
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
 text = "Philip
 he/him
 
-Brief Description about character"
+Coming from a wealthy family, Philip thinks being president will be as easy."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="3" type="Button" parent="Panel/HBox/Candidate3" unique_id=1563794658]
 custom_minimum_size = Vector2(0, 40)
