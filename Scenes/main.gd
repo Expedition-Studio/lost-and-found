@@ -216,7 +216,7 @@ func random_event():
 		eventing = false
 		if state == "ended": return
 		state = "playing"
-		await get_tree().create_timer(randf_range(3.5, 7.5)).timeout
+		await get_tree().create_timer(randf_range(2, 5)).timeout
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
