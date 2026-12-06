@@ -183,7 +183,7 @@ func random_event():
 		var event = deck.pop_back()
 		eventing = true
 		state = "event"
-		time_rate = 0.15
+		time_rate = 0.5
 		$Text/Forgot.hide()
 		$Text.show()
 		$Text/Container/Speaker.text = event['speaker']
