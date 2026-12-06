@@ -5,6 +5,9 @@ const TRUMP_BLINK = preload("res://assets/trump-blink.png")
 const DOOD_SWEEP  = preload("res://assets/dood-sweep.png")
 const DOOD_SWEEP2  = preload("res://assets/dood-sweep2.png")
 
+func proceed():
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
 func blink_loop():
 	while is_inside_tree():
 		await get_tree().create_timer(randf_range(3.0, 10.0)).timeout
@@ -33,7 +36,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if not $AnimationPlayer.is_playing():
-		get_tree().change_scene_to_file("res://Scenes/main.tscn")
+		proceed()
 
 func rave():
 	for e in range(14):
@@ -55,4 +58,4 @@ func rave():
 			await get_tree().process_frame
 
 func _on_skip_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+	proceed()
