@@ -8,9 +8,15 @@ func _ready() -> void:
 		await get_tree().process_frame
 	var total = (Global.stats['p'] + Global.stats['c'] + Global.stats['l'] + Global.stats['e'])
 	
-	if Global.stats['c'] / total >= 81.2:
+	if Global.ending == "bankrupt":
+		$Panel/Label.text = "Bankrupt. Trump's lawyers are calling."
+	elif Global.ending == "empty":
+		$Panel/Label.text = "Where'd everyone go?"
+	elif Global.ending == "impeached":
+		$Panel/Label.text = "Impeached!"
+	elif Global.ending == "chaos" or Global.stats['c'] / total >= 0.812:
 		$Panel/Label.text = "The Johnny Files got leaked!!"
-	elif Global.stats['l'] / total >= 75.6 and Global.stats['p'] >= 40.0:
+	elif Global.stats['l'] / total >= 0.756 and Global.stats['p'] >= 40.0:
 		$Panel/Label.text = "The people love you!"
 	elif Global.stats['e'] > 92.0 and Global.stats['l'] > 40:
 		$Panel/Label.text = "The economy is booming! Well done for undoing Trump."
@@ -25,3 +31,7 @@ func _ready() -> void:
 
 	else:
 		$Panel/Label.text = "How dull... you didn't really do anything, did you?"
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/main_menu.tscn")

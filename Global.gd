@@ -1,6 +1,7 @@
 extends Node
 
 var candidate = 1
+var ending = ""
 var stats = {
 	"p": 80.0,
 	"e": 60.0,

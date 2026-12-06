@@ -4,6 +4,7 @@ signal lft_clck
 signal choiceButton(arr: Array)
 
 var counter = 0
+var state = "playing"
 
 @export var events: Array[Dictionary] = [
 	{
@@ -66,10 +67,11 @@ func _ready() -> void:
 var eventing = false
 func random_event():
 	while true:
-		await get_tree().create_timer(randi_range(10, 15)).timeout
+		await get_tree().create_timer(randi_range(5, 10)).timeout
 		while eventing: await get_tree().create_timer(0.5).timeout
 		var event = events[randi_range(0, len(events) - 1)]
 		eventing = true
+		state = "event"
 		time_rate = 0.15
 		$Text.show()
 		$Text/Container/Speaker.text = event['speaker']
@@ -93,6 +95,8 @@ func random_event():
 		$Text.hide()
 		time_rate = 1.0
 		eventing = false
+		if state == "ended": return
+		state = "playing"
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -100,18 +104,33 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func parse_rewards(rewardArray: String) -> void:
 	for reward in rewardArray.split(" "): stats[reward[1]] += (2 * randf() + 1) * (-1 if reward[0] == "-" else 1)
+	for key in stats: stats[key] = clamp(stats[key], 0.0, 100.0)
 	$Stats/HBox/Values/Economy.text = ("%.1f" % stats["e"]) + "%"
 	$Stats/HBox/Values/Population.text = ("%.1f" % stats["p"]) + "%"
 	$Stats/HBox/Values/Likedness.text = ("%.1f" % stats["l"]) + "%"
 	$Stats/HBox/Values/Chaos.text = ("%.1f" % stats["c"]) + "%"
+	check_lose()
+
+func check_lose() -> void:
+	if stats["e"] <= 0: end_game("bankrupt")
+	elif stats["p"] <= 0: end_game("empty")
+	elif stats["l"] <= 0: end_game("impeached")
+	elif stats["c"] >= 100: end_game("chaos")
+
+func end_game(reason: String) -> void:
+	if state == "ended": return
+	state = "ended"
+	Engine.time_scale = 1.0
+	Global.stats = stats
+	Global.ending = reason
+	get_tree().change_scene_to_file("res://Scenes/winscrene.tscn")
 
 var playtime = 0.0
 func _process(delta: float) -> void:
+	if state == "ended": return
 	playtime += (delta * time_rate)
 	$Timer.text = "%.0f/365 days" % (playtime / 3.0)
-	if playtime / 3.0 > 365:
-		Global.stats = stats
-		get_tree().change_scene_to_file("res://Scenes/winscene.tscn")
+	if playtime / 3.0 > 365: end_game("year_over")
 
 func _on_pres_pressed() -> void:
 	for i in range(5):
