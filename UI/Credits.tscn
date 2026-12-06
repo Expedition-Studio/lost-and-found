@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c27pwtiaw0fv3"]
 
 [ext_resource type="Script" uid="uid://co0nhs7mt8f7d" path="res://UI/credits.gd" id="1_nw1lt"]
+[ext_resource type="AudioStream" uid="uid://2vhin24ep135" path="res://assets/Gunshots.mp3" id="2_qvjrn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nw1lt"]
 bg_color = Color(0.39607844, 0.06666667, 0.26666668, 0.23137255)
@@ -87,5 +88,10 @@ modulate = Color(1, 1, 1, 0.09411765)
 z_index = -10
 texture = SubResource("GradientTexture2D_nw1lt")
 centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=41891524]
+stream = ExtResource("2_qvjrn")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="pressed" from="Leave" to="." method="_on_leave_pressed"]

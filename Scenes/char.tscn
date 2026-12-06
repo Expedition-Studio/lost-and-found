@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bkfi3153exntp" path="res://assets/jack.png" id="4_uydtg"]
 [ext_resource type="Texture2D" uid="uid://bhto5i70h68iv" path="res://assets/henry.png" id="5_ljijv"]
 [ext_resource type="Texture2D" uid="uid://b1bkxsqvl26fm" path="res://assets/philip.png" id="6_5mj7n"]
+[ext_resource type="AudioStream" uid="uid://2vhin24ep135" path="res://assets/Gunshots.mp3" id="7_ljijv"]
 
 [sub_resource type="Gradient" id="Gradient_p8ccj"]
 offsets = PackedFloat32Array(0.49, 0.5)
@@ -863,6 +864,11 @@ autowrap_mode = 3
 [node name="3" type="Button" parent="Panel/HBox/Candidate3" unique_id=1563794658]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=138988398]
+stream = ExtResource("7_ljijv")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="pressed" from="Panel/HBox/Candidate1/1" to="." method="_candidate" binds= [1]]
 [connection signal="pressed" from="Panel/HBox/Candidate2/2" to="." method="_candidate" binds= [2]]
