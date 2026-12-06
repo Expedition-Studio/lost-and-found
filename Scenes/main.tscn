@@ -86,6 +86,7 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Oval Office" type="Node2D" unique_id=604840586]
 script = ExtResource("1_8gbba")
+metadata/_edit_vertical_guides_ = [598.0]
 
 [node name="Office" type="Sprite2D" parent="." unique_id=477952039]
 position = Vector2(4, -68)
@@ -153,8 +154,10 @@ horizontal_alignment = 2
 
 [node name="Next" type="Button" parent="Text" unique_id=955837097]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 465.0
+offset_top = 223.0
+offset_right = 556.0
+offset_bottom = 277.0
 text = "NEXT"
 
 [node name="Forgot" type="Label" parent="Text" unique_id=818110499]
